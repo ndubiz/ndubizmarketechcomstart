@@ -2,7 +2,7 @@
   "use strict";
 
   const MEASUREMENT_ID = "G-CSVVQ7F9EZ";
-  const CONSENT_KEY = "ndubiz-analytics-consent";
+  const CONSENT_KEY = "ndubiz-consent-v2";
   const campaign = new URLSearchParams(location.search);
   let testTraffic = campaign.get('utm_source') === 'codex_test';
   // Keep a labelled test journey labelled after following internal links.
@@ -25,7 +25,7 @@ const ADS_TAG_ID = "AW-356599079"; window.dataLayer = window.dataLayer || []; wi
   function startAnalytics() {
     if (document.querySelector('script[data-ndubiz-ga4]')) return;
     analyticsAllowed = true;
-    window.gtag("consent", "update", { analytics_storage: "granted" });
+    window.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
     const script = document.createElement("script");
     script.async = true;
     script.dataset.ndubizGa4 = "true";
@@ -44,7 +44,7 @@ const ADS_TAG_ID = "AW-356599079"; window.dataLayer = window.dataLayer || []; wi
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", "Analytics preferences");
     panel.style.cssText = "position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;padding:18px;border:1px solid #d8deea;border-radius:14px;background:#fff;color:#172033;box-shadow:0 12px 38px rgba(23,32,51,.2);font:15px/1.45 Arial,sans-serif";
-    panel.innerHTML = '<strong style="display:block;font-size:17px;margin-bottom:6px">Help us improve Ndubiz</strong><span>With your permission, Google Analytics helps us understand which guides are useful. Analytics is optional and advertising storage stays disabled.</span><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" data-choice="accept" style="border:0;border-radius:9px;padding:10px 16px;background:#5636d8;color:#fff;font-weight:700;cursor:pointer">Accept analytics</button><button type="button" data-choice="decline" style="border:1px solid #bac3d3;border-radius:9px;padding:10px 16px;background:#fff;color:#172033;font-weight:700;cursor:pointer">Continue without analytics</button><a href="/privacy.html" style="align-self:center;color:#5636d8;font-weight:700">Privacy details</a></div>';
+    panel.innerHTML = '<strong style="display:block;font-size:17px;margin-bottom:6px">Help us improve Ndubiz</strong><span>With your permission, we use Google Analytics and Google Ads cookies to measure visits and ad results. Nothing is stored for ads unless you accept.</span><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" data-choice="accept" style="border:0;border-radius:9px;padding:10px 16px;background:#5636d8;color:#fff;font-weight:700;cursor:pointer">Accept analytics &amp; ads</button><button type="button" data-choice="decline" style="border:1px solid #bac3d3;border-radius:9px;padding:10px 16px;background:#fff;color:#172033;font-weight:700;cursor:pointer">Continue without cookies</button><a href="/privacy.html" style="align-self:center;color:#5636d8;font-weight:700">Privacy details</a></div>';
     panel.addEventListener("click", function (event) {
       const button = event.target.closest("button[data-choice]");
       if (!button) return;
