@@ -21,7 +21,7 @@
     ad_personalization: "denied",
     wait_for_update: 500
   });
-
+const ADS_TAG_ID = "AW-356599079"; window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag("js", new Date()); (function () { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ADS_TAG_ID; document.head.appendChild(s); })(); window.gtag("config", ADS_TAG_ID);
   function startAnalytics() {
     if (document.querySelector('script[data-ndubiz-ga4]')) return;
     analyticsAllowed = true;
